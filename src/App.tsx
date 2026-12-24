@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import type { ChangeEvent, CSSProperties, KeyboardEvent } from "react";
 import type { Feed, Post, SortKey } from "./types";
 
-const DATA_URL = "/data/doom-meme-posts.json";
+const DATA_URL = `${import.meta.env.BASE_URL}data/doom-meme-posts.json`;
+const BG_URL = `${import.meta.env.BASE_URL}doom-mocking-bg-v2.jpg`;
 const SPONGEBOB_FILTER = /spongebob|bikini bottom|krabby patty/i;
 
 const SORTS: { key: SortKey; label: string }[] = [
@@ -358,7 +359,7 @@ input[type=range] { width: 100%; accent-color: #ff2bd6; }
   return (
     <div className="br-root" style={rootStyle}>
       <style>{css}</style>
-      <img className="br-bg" src="/doom-mocking-bg-v2.jpg" alt="" aria-hidden="true" />
+      <img className="br-bg" src={BG_URL} alt="" aria-hidden="true" />
       <div className="br-dim" aria-hidden="true" />
       <div className="br-marquee"><span>{marquee + marquee + marquee + marquee}</span></div>
       <div className="br-content">
