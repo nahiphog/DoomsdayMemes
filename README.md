@@ -33,7 +33,13 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes a static site to `dist/`. Serve that folder with any static host.
+`npm run build` writes a static site to `dist/`. Production builds use the GitHub Pages project path `/DoomsdayMemes/`, so `npm run preview` serves the site at `http://localhost:4173/DoomsdayMemes/`. Local `npm run dev` still serves from `/`.
+
+## GitHub Pages
+
+The site is meant to be published as a project Pages site at [https://nahiphog.github.io/DoomsdayMemes/](https://nahiphog.github.io/DoomsdayMemes/).
+
+`.github/workflows/deploy-pages.yml` builds the app and deploys `dist/` on pushes to `main` and on `workflow_dispatch`. After the workflow is on `main`, enable GitHub Pages in the repository settings and set **Source** to **GitHub Actions**. The workflow cannot publish until that setting is on.
 
 ## Layout
 
